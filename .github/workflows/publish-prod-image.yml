@@ -2,7 +2,7 @@ name: Publish Production Image
 
 on:
   push:
-    branches: [prod]
+    branches: [prod, main]
   workflow_dispatch:
 
 permissions:
@@ -19,7 +19,7 @@ env:
 jobs:
   quality:
     name: Quality Gate
-    if: github.ref_name == 'prod'
+    if: github.ref_name == 'prod' || github.ref_name == 'main'
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -70,7 +70,7 @@ jobs:
 
   e2e:
     name: E2E Gate
-    if: github.ref_name == 'prod'
+    if: github.ref_name == 'prod' || github.ref_name == 'main'
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -130,7 +130,7 @@ jobs:
 
   publish:
     name: Build, Publish, Deploy
-    if: github.ref_name == 'prod'
+    if: github.ref_name == 'prod' || github.ref_name == 'main'
     runs-on: ubuntu-latest
     needs: [quality, e2e]
     steps:
